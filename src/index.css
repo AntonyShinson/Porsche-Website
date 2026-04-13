@@ -1,0 +1,578 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'AmsterdamFourItalic';
+  src: url('/fonts/AmsterdamFour-Italic.ttf') format('truetype');
+}
+
+
+html, body, #root {
+  width: 100vw;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  @apply bg-black text-white antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide default scrollbars on Webkit (keeps scroll functional) */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #0b0c0e; }
+::-webkit-scrollbar-thumb { background: #1c1d22; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #282a2f; }
+
+/* Container */
+.car-specs-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 2rem;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(160deg, #0f0f0f, #1a1a1a);
+  min-height: 100vh;
+  color: white;
+}
+
+/* Navbar */
+.car-specs-navbar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.car-specs-nav-btn {
+  padding: 0.6rem 1.4rem;
+  border-radius: 30px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.car-specs-nav-btn.active,
+.car-specs-nav-btn:hover {
+  background: linear-gradient(135deg, #ff004c, #ff8800);
+  box-shadow: 0 0 15px rgba(255, 70, 70, 0.7);
+}
+
+/* Model Title */
+.car-specs-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 3rem;
+  background: linear-gradient(to right, #ff004c, #ff8800);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Row Layout */
+.car-specs-row {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 1000px;
+}
+
+/* Spec Card */
+.car-specs-card {
+  flex: 1;
+  min-width: 200px;
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  box-shadow: 0 0 20px rgba(255, 50, 50, 0.2);
+  transition: all 0.3s ease;
+}
+
+.car-specs-card h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0.5rem 0;
+  color: #ff8800;
+}
+
+.car-specs-card p {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.car-specs-icon {
+  margin-bottom: 0.6rem;
+}
+
+/*Car details   ......................................*/
+
+.car-details-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;                /* spacing between rows */
+  padding: 70px 2rem;
+  font-family: "Poppins", sans-serif;
+  width: 100%;
+  margin: 0 auto;
+  background-color: white;
+}
+
+.car-details-section {
+  display: flex;
+  align-items: center;      /* vertical centering within row */
+  justify-content: center;  /* center the whole row */
+  gap: 2rem;
+  width: 100%;
+  max-width: 1200px;        /* keeps row content in the middle */
+  margin: 0 auto;           /* centers the row inside container */
+}
+
+.car-details-img {
+  flex: 1;
+  max-width: 500px;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+  margin-right:50px;
+  margin-left:50px;
+}
+
+.car-details-text {
+  flex: 1;
+  max-width: 500px;
+  color: black;
+  text-align: left;  
+  margin-left:50px;
+  margin-right:50px;
+}
+
+
+.car-details-text h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.car-details-text ul {
+  list-style: disc;
+  padding-left: 1.2rem;
+}
+
+@media (max-width: 980px) {
+  .car-details-section {
+    flex-direction: column;
+  }
+}
+ 
+/* hchjbsdkcbsxkjjcb*/
+
+/* pinned container: exactly full-screen and centers content */
+
+.gallery {
+  width: 100vw;
+  padding:150px;
+  position: relative;
+}
+
+.gallery-item {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  overflow: hidden;
+}
+
+.gallery-img {
+  max-width: 100%;
+  margin-top: 50px;
+  object-fit: contain;
+  opacity: 0;
+  border-radius: 40px;
+  transform: translateY(60px);
+  transition: opacity 0.5s ease, transform 2s ease;
+}
+
+.gallery-img.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-label {
+  position: fixed;
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: none;
+}
+
+.gallery-label span {
+  display: flex;
+  margin-left: 20px;
+  align-items: center;
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;    
+  transform: rotate(180deg);  
+ }
+/* Lines on the same axis as text */
+.gallery-label span::before,
+.gallery-label span::after {
+  content: "";
+  flex: 1;
+  width: 2px;           /* thickness of line */
+  height: 300px;          /* length of line */
+  background: white;
+}
+
+.gallery-label span::before {
+  margin-bottom: 10px;
+}
+
+.gallery-label span::after {
+  margin-top: 10px;
+}
+
+/*-------------- Split Scroll -----------*/
+
+
+.split-section {
+  display: flex;
+  width: 100vw;
+  height: 150vh; /* taller than viewport to allow scroll */
+  overflow: hidden;
+  position: relative;
+  background: #111;
+}
+
+.split-left,
+.split-right {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 20px;
+}
+
+.split-left {
+  padding: 0 50px;
+  color: white;
+  flex-direction: column;
+}
+
+.split-left img,
+.split-right img {
+  max-width: 100%;
+  max-height: 80%;
+  border-radius: 20px;
+  transition: transform 0.1s linear;
+}
+
+/* ----------- GRID ---------*/
+
+/* container */
+.grid-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+}
+
+/* default grid: 2x2 */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  width: 80%;
+  max-width: 1000px;
+  transition: all 0.5s ease-in-out;
+  align-items: start;
+}
+
+/* box base */
+.grid-box {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 15px;
+  transition: transform 0.5s ease, height 0.5s ease, opacity 0.4s ease;
+  height: 300px;
+  background: #111; /* fallback color */
+  will-change: transform, opacity;
+}
+
+/* image */
+.grid-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+/* overlay on hover */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.28);
+  color: #fff;
+  font-size: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.grid-box:hover .grid-overlay {
+  opacity: 1;
+}
+.grid-container.active-mode {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* selected (active) box: span the full row */
+.grid-box.active {
+  grid-column: span 3;
+  height: 450px;
+  z-index: 20;          /* ensure active sits above others */
+  transform: scale(1.02);
+  animation: slideActiveFromBottom 1s ease-out forwards;
+}
+
+/* non-active boxes when in active-mode
+   animate from bottom into their new places using keyframes */
+
+
+/* fallback: non-active boxes in normal mode */
+.grid-container:not(.active-mode) .grid-box {
+  opacity: 1;
+}
+
+/* Smooth transform on hover for active and non-active */
+.grid-box:hover img {
+  transform: scale(1.06);
+}
+
+/* Keyframe: slide up from below and settle */
+@keyframes slideActiveFromBottom {
+  from {
+    transform: translateY(60px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1.02);
+    opacity: 1;
+  }
+}
+
+/* always show overlay for title */
+.grid-overlay.always-visible {
+  opacity: 1 !important;
+  background: none;
+  display: flex;            /* make flex container */
+  flex-direction: column;
+  justify-content: space-between; /* top heading, bottom points */
+  align-items: flex-start;
+  padding: 15px;
+  height: 100%;             /* fill the box */
+  width: 100%;              /* fill the box */
+  position: absolute;       /* stay over the image */
+  inset: 0;                 /* top:0; left:0; right:0; bottom:0 */
+}
+
+
+/* title styling */
+.grid-overlay h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 10px;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-left: 10px;
+}
+
+/* points box inside active box */
+.points-box {
+  background: rgba(0, 0, 0, 0.55); /* darker glass-black fade */
+  backdrop-filter: blur(8px);
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-top: auto;  /* push to bottom */
+  margin-left: 12px;
+  margin-bottom: 14px; /* spacing from bottom */
+  max-width: 65%; /* doesn’t stretch too wide */
+}
+
+/* points list */
+.points-box ul {
+  list-style: disc; /* small bullet points */
+  padding-left: 18px; /* indent for bullets */
+  margin: 0;
+}
+
+/* points text */
+.points-box li {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: #f5f5f5;
+  margin: 3px 0;
+  line-height: 1.4; /* more readable */
+}
+
+
+
+/* small responsive tweak */
+@media (max-width: 800px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+  .grid-container.active-mode {
+    grid-template-columns: 1fr;
+  }
+  .grid-box.active {
+    grid-column: auto;
+  }
+}
+
+.click-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 6px 14px;
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+  font-size: 0.9rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  transition: background 0.3s ease;
+  z-index: 30; 
+}
+.click-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+
+/*########------Legacy.jsx-----------######*/
+.timeline-section {
+  padding: 60px 20px;
+  background: #000;
+}
+
+.timeline-container {
+  display: flex;
+  height: 600px;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 12px;
+}
+
+.timeline-card {
+  position: relative;
+  flex: 1; 
+  overflow: hidden;
+  border-radius: 16px;
+  transition: flex 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.timeline-card.expanded {
+  flex: 3; 
+}
+
+.timeline-card.contracted {
+  flex: 0.5; 
+}
+
+.timeline-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  filter: brightness(0.6) grayscale(20%);
+  transition: filter 0.5s ease;
+  pointer-events: none; 
+}
+
+.timeline-card:hover .timeline-img {
+  filter: brightness(1) grayscale(0%);
+}
+
+.timeline-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 40px;
+  width: 100%;
+  background: linear-gradient(transparent, rgba(0,0,0,0.9));
+  pointer-events: none;
+}
+
+/* --- UPDATED FONT COLORS & STYLES --- */
+
+.year-label {
+  color: #ffffff; /* Changed from Red to White */
+  font-family: 'Inter', sans-serif; /* Cleaner, modern font */
+  font-weight: 300; /* Lighter weight for a more premium look */
+  letter-spacing: 8px; /* Increased spacing for elegance */
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.details h3 {
+  color: #e5e5e5; /* Silver/Off-white */
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+/* ------------------------------------ */
+
+.details {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease 0.2s; 
+}
+
+.timeline-card.expanded .details {
+  opacity: 1;
+  transform: translateY(0);
+}
